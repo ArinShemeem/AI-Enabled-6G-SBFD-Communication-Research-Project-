@@ -16,15 +16,6 @@ Legacy static and semi-static TDD/SBFD configurations fail to adapt to bursty, a
 2. **DDQN-Based Dynamic Sub-Band Scheduling:** Models SBFD split allocation as a Markov Decision Process (MDP) with a 22-dimensional state vector (20 predicted UL/DL slots + 2 normalized queue states) and 5 discrete UL:DL split ratios (`40:60`, `30:70`, `20:80`, `10:90`, `0:100`).
 3. **Proactive Queue Management:** Combines geometric mean satisfaction rewards with switching and queue-overflow penalties to eliminate jitter and spectrum waste.
 
-### Key Results (Paper Evaluation on 1M-Record MMPP Dataset)
-| Metric | Proposed (Bi-LSTM + DDQN) | Baseline Comparison |
-| :--- | :--- | :--- |
-| **UL Forecast MAE** | 969 bits/slot (0.97% of capacity) | — |
-| **DL Forecast MAE** | 849 bits/slot (0.85% of capacity) | — |
-| **UL Queue Buildup** | Empty at peak load | **>90% reduction** overall (100% at peak) vs. Static (20:80) |
-| **Peak UL Utilization** | **100%** | 66.7% (Static 20:80) |
-| **Active DL Throughput** | 70,000 bits/slot (70% split) | **+14.9% gain** (+9,100 bits/slot) vs. SAC-Discrete (60.9% fixed) |
-
 ---
 
 ## 📂 Repository Contents
